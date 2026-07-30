@@ -1,0 +1,74 @@
+[
+  {
+    "id": "auc-001",
+    "title": "Transportation of construction materials",
+    "description": "Delivery of 20 tons of construction materials from Moscow to Saint Petersburg",
+    "startPrice": 50000,
+    "currentPrice": 55000,
+    "status": "active",
+    "startDate": "2026-07-30T10:00:00Z",
+    "endDate": "2026-08-05T18:00:00Z",
+    "origin": {
+      "city": "Moscow",
+      "address": "Leningradskoe shosse, 15",
+      "coordinates": [55.805, 37.522]
+    },
+    "destination": {
+      "city": "Saint Petersburg",
+      "address": "Nevsky prospekt, 100",
+      "coordinates": [59.934, 30.335]
+    },
+    "cargoType": "construction",
+    "weight": 20000,
+    "volume": 45,
+    "createdAt": "2026-07-15T08:30:00Z"
+  },
+  {
+    "id": "auc-002",
+    "title": "Furniture delivery",
+    "description": "Delivery of office furniture from Yekaterinburg to Kazan",
+    "startPrice": 25000,
+    "currentPrice": 28000,
+    "status": "active",
+    "startDate": "2026-07-30T12:00:00Z",
+    "endDate": "2026-08-03T15:00:00Z",
+    "origin": {
+      "city": "Yekaterinburg",
+      "address": "Ulitsa Lenina, 50",
+      "coordinates": [56.838, 60.605]
+    },
+    "destination": {
+      "city": "Kazan",
+      "address": "Ulitsa Baumana, 25",
+      "coordinates": [55.796, 49.106]
+    },
+    "cargoType": "furniture",
+    "weight": 5000,
+    "volume": 20,
+    "createdAt": "2026-07-20T10:15:00Z"
+  },
+  {
+    "id": "auc-003",
+    "title": "Food products transportation",
+    "description": "Refrigerated transport of food products from Krasnodar to Moscow",
+    "startPrice": 40000,
+    "currentPrice": 42000,
+    "status": "completed",
+    "startDate": "2026-07-25T08:00:00Z",
+    "endDate": "2026-07-28T20:00:00Z",
+    "origin": {
+      "city": "Krasnodar",
+      "address": "Ulitsa Krasnaya, 10",
+      "coordinates": [45.035, 38.975]
+    },
+    "destination": {
+      "city": "Moscow",
+      "address": "Prospekt Mira, 150",
+      "coordinates": [55.782, 37.620]
+    },
+    "cargoType": "food",
+    "weight": 15000,
+    "volume": 30,
+    "createdAt": "2026-07-18T14:20:00Z"
+  }
+]
