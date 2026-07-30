@@ -11,6 +11,9 @@
     "msw_server": "node ./src/mock/msw_http_server"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.2.0",
     "@tanstack/react-query": "^5.101.4",
     "@tanstack/react-router": "^1.170.18",
     "react": "^19.2.7",
