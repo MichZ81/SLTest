@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import AuctionsList from '../../entities/auctions_list/ui/AuctionsList';
+import AuctionsList from '../entities/auctions_list/ui/AuctionsList';
 import './App.css';
 
 // Create a client
