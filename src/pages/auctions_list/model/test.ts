@@ -1,0 +1,67 @@
+import type { AuctionListItem } from './main';
+
+export const testAuctionData: AuctionListItem = {
+    main: {
+        id: 1,
+        cargo_num: "00000001059",
+        cargo_date: "2026-05-26T09:00:00",
+        auc_type: "Down",
+        order_uid: "3a05d045-0e67-4f85-b20a-de81d18bba7a",
+        created_at: "2026-05-25T11:48:20",
+        priority_sort: 0,
+        is_assembly: false,
+        price_per_km: 199,
+    },
+    organizer: {
+        subscriber_id: 98,
+        organization_id: 340,
+        organization_name: "ЛИМ",
+        organization_inn: "7703769184",
+        organization_kpp: "770301001",
+        is_hide_organization: false,
+    },
+    route: {
+        load: {
+            city: "Пермь",
+            address: "Транспортная 9",
+            date: "2026-05-26T09:00:00",
+            city_gc_id: 59,
+            points_count: 1,
+        },
+        unload: {
+            city: "Москва",
+            address: "Ленинградский проспект 1",
+            date: "2026-05-27T10:00:00",
+            city_gc_id: 100,
+            points_count: 1,
+        },
+    },
+    cargo: {
+        name: "Мороженое",
+        weight: 1,
+        volume: 1,
+        body_type: "тентованный",
+        truck_count: 1,
+        is_cargo: true,
+        is_international: null,
+        containered: false,
+    },
+    trading: {
+        status: "Auction",
+        status_mobile: "NotParticipating",
+        start_time: "2026-05-26T09:00:00",
+        stop_time: "2026-05-26T10:00:00",
+        can_set_bet: false,
+        allow_counter_bets: true,
+        is_bidder: false,
+        is_available: false,
+        is_accredited: false,
+        is_favorite: false,
+    },
+    payment: {
+        form: "Безналичная с НДС",
+        currency_code: "643",
+        consignor: null,
+        consignee: null,
+    },
+};
