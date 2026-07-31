@@ -60,3 +60,34 @@ export interface BasePayment {
     consignor?: string | null;
     consignee?: string | null;
 }
+
+// Request parameters for auction list
+export interface AuctionListRequest {
+    page?: number;
+    per_page?: number;
+    is_oldest?: boolean;
+    sort?: Record<string, 'asc' | 'desc'> | null;
+    status?: string[];
+    mobile_statuses?: number[];
+    statuses?: number[];
+    cargo_num?: string;
+    weight_from?: number;
+    weight_to?: number;
+    volume_from?: number;
+    volume_to?: number;
+    body_types?: string[];
+    form_type?: string | null;
+    is_international_shipment?: boolean;
+    load_city?: string;
+    load_gc_id?: number;
+    load_range?: number;
+    unload_city?: string;
+    unload_gc_id?: number;
+    unload_range?: number;
+    load_date_from?: string;
+    load_date_to?: string;
+    unload_date_from?: string;
+    unload_date_to?: string;
+    create_date_from?: string;
+    create_date_to?: string;
+}
