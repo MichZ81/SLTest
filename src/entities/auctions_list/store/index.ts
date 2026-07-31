@@ -4,7 +4,6 @@ import type {
   AuctionListMeta
 } from '../model/main';
 import type { AuctionListRequest } from '../model/base';
-import type { AuctionStatus } from '../model/enums';
 
 // Define the store interface
 interface AuctionsStore {
@@ -18,9 +17,6 @@ interface AuctionsStore {
   fetchAuctions: (params: AuctionListRequest) => Promise<void>;
   setAuctions: (auctions: AuctionListItem[]) => void;
   clearAuctions: () => void;
-  updateAuctionStatus: (auctionId: number, status: AuctionStatus) => void;
-  addAuction: (auction: AuctionListItem) => void;
-  removeAuction: (auctionId: number) => void;
   setLoading: (loading: boolean) => void;
   setError: (error: Error | null) => void;
   setMeta: (meta: AuctionListMeta | null) => void;
@@ -68,31 +64,6 @@ export const useAuctionsStore = create<AuctionsStore>((set) => ({
   // Clear all auctions
   clearAuctions: () => set({ auctions: [] }),
 
-  // Update status of a specific auction
-  updateAuctionStatus: (auctionId: number, status: AuctionStatus) => {
-    set((state) => ({
-      auctions: state.auctions.map((auction) =>
-        auction.main.id === auctionId
-          ? { ...auction, trading: { ...auction.trading, status } }
-          : auction
-      )
-    }));
-  },
-
-  // Add a single auction
-  addAuction: (auction: AuctionListItem) => {
-    set((state) => ({
-      auctions: [...state.auctions, auction]
-    }));
-  },
-
-  // Remove auction by ID
-  removeAuction: (auctionId: number) => {
-    set((state) => ({
-      auctions: state.auctions.filter((auction) => auction.main.id !== auctionId)
-    }));
-  },
-
   // Set loading state
   setLoading: (loading: boolean) => set({ loading }),
 
@@ -114,9 +85,6 @@ export const useAuctionsActions = () => ({
   fetchAuctions: useAuctionsStore.getState().fetchAuctions,
   setAuctions: useAuctionsStore.getState().setAuctions,
   clearAuctions: useAuctionsStore.getState().clearAuctions,
-  updateAuctionStatus: useAuctionsStore.getState().updateAuctionStatus,
-  addAuction: useAuctionsStore.getState().addAuction,
-  removeAuction: useAuctionsStore.getState().removeAuction,
   setLoading: useAuctionsStore.getState().setLoading,
   setError: useAuctionsStore.getState().setError,
   setMeta: useAuctionsStore.getState().setMeta
