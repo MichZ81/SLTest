@@ -18,14 +18,3 @@ export const useAuctionsQuery = (
     ...options
   });
 };
-
-
-// Prefetch function for auctions
-export const prefetchAuctions = async (queryClient: unknown, params: AuctionListRequest) => {
-  if (typeof queryClient === 'object' && queryClient !== null && 'prefetchQuery' in queryClient) {
-    await (queryClient as { prefetchQuery: (options: { queryKey: unknown[], queryFn: () => Promise<AuctionListResponseBase> }) => Promise<void> }).prefetchQuery({
-      queryKey: [AUCTIONS_QUERY_KEY, params],
-      queryFn: () => fetchAuctionsApi(params)
-    });
-  }
-};

@@ -1,74 +1,824 @@
-[
-  {
-    "id": "auc-001",
-    "title": "Transportation of construction materials",
-    "description": "Delivery of 20 tons of construction materials from Moscow to Saint Petersburg",
-    "startPrice": 50000,
-    "currentPrice": 55000,
-    "status": "active",
-    "startDate": "2026-07-30T10:00:00Z",
-    "endDate": "2026-08-05T18:00:00Z",
-    "origin": {
-      "city": "Moscow",
-      "address": "Leningradskoe shosse, 15",
-      "coordinates": [55.805, 37.522]
+{
+  "data": [
+    {
+      "main": {
+        "id": 1,
+        "cargo_num": "TR-2026-001",
+        "cargo_date": "2026-07-30",
+        "order_uid": "order-001",
+        "created_at": "2026-07-15T08:30:00Z",
+        "auc_type": "Request",
+        "priority_sort": 1,
+        "is_assembly": false,
+        "price_per_km": 15.5
+      },
+      "organizer": {
+        "id": 101,
+        "inn": "7701234567",
+        "name": "Transport Logistics LLC",
+        "full_name": "Transport Logistics Limited Liability Company",
+        "subscriber_id": 1,
+        "subscriber_code": "TL001",
+        "organization_id": 1,
+        "organization_name": "Transport Logistics",
+        "organization_inn": "7701234567",
+        "organization_kpp": "770101001",
+        "is_hide_organization": false
+      },
+      "route": {
+        "load": {
+          "city": "Moscow",
+          "address": "Leningradskoe shosse, 15",
+          "date": "2026-07-30T10:00:00Z",
+          "city_gc_id": 1,
+          "points_count": 1
+        },
+        "unload": {
+          "city": "Saint Petersburg",
+          "address": "Nevsky prospekt, 100",
+          "date": "2026-08-05T18:00:00Z",
+          "city_gc_id": 2,
+          "points_count": 1
+        }
+      },
+      "cargo": {
+        "name": "Construction materials",
+        "weight": 20000,
+        "volume": 45,
+        "body_type": "tent",
+        "truck_count": 1,
+        "is_cargo": true,
+        "is_international": false,
+        "containered": false,
+        "incoterms": null,
+        "conics": null,
+        "belts": null,
+        "adr": null,
+        "coupling": null,
+        "air_pass": null,
+        "low_loader": null,
+        "additional_load": null,
+        "temp_from": null,
+        "temp_to": null,
+        "loading_types": {
+          "side": true,
+          "top": false,
+          "rear": true,
+          "full": false
+        },
+        "docs": {
+          "tir": false,
+          "cmr": true,
+          "t1": false,
+          "med": false
+        },
+        "car": {
+          "type": "truck",
+          "weight": 20000,
+          "volume": 45,
+          "width": 2.5,
+          "length": 13.6,
+          "height": 2.5
+        }
+      },
+      "trading": {
+        "status": "active",
+        "status_mobile": "active",
+        "start_time": "2026-07-30T10:00:00Z",
+        "stop_time": "2026-08-05T18:00:00Z",
+        "can_set_bet": true,
+        "allow_counter_bets": true,
+        "is_bidder": false,
+        "is_available": true,
+        "is_accredited": true,
+        "is_favorite": false,
+        "bid_measurement_type": "PerRoute",
+        "hide_points_address_and_contacts": false,
+        "direction": null,
+        "comment": null,
+        "red_bet_with_vat": false,
+        "red_bet_no_vat": false,
+        "is_last_bet_with_vat": null,
+        "price": {
+          "start": 50000,
+          "current": 55000,
+          "current_no_vat": 45833
+        },
+        "your": {
+          "bet": false,
+          "last_bet": null
+        }
+      },
+      "payment": {
+        "form": "cashless",
+        "currency_code": "RUB",
+        "consignor": "Transport Logistics LLC",
+        "consignee": "Construction Company LLC"
+      }
     },
-    "destination": {
-      "city": "Saint Petersburg",
-      "address": "Nevsky prospekt, 100",
-      "coordinates": [59.934, 30.335]
+    {
+      "main": {
+        "id": 2,
+        "cargo_num": "TR-2026-002",
+        "cargo_date": "2026-07-30",
+        "order_uid": "order-002",
+        "created_at": "2026-07-20T10:15:00Z",
+        "auc_type": "Up",
+        "priority_sort": 2,
+        "is_assembly": false,
+        "price_per_km": 12.8
+      },
+      "organizer": {
+        "id": 102,
+        "inn": "6601234567",
+        "name": "Office Solutions Ltd",
+        "full_name": "Office Solutions Limited",
+        "subscriber_id": 2,
+        "subscriber_code": "OS001",
+        "organization_id": 2,
+        "organization_name": "Office Solutions",
+        "organization_inn": "6601234567",
+        "organization_kpp": "660101001",
+        "is_hide_organization": false
+      },
+      "route": {
+        "load": {
+          "city": "Yekaterinburg",
+          "address": "Ulitsa Lenina, 50",
+          "date": "2026-07-30T12:00:00Z",
+          "city_gc_id": 3,
+          "points_count": 1
+        },
+        "unload": {
+          "city": "Kazan",
+          "address": "Ulitsa Baumana, 25",
+          "date": "2026-08-03T15:00:00Z",
+          "city_gc_id": 4,
+          "points_count": 1
+        }
+      },
+      "cargo": {
+        "name": "Office furniture",
+        "weight": 5000,
+        "volume": 20,
+        "body_type": "tent",
+        "truck_count": 1,
+        "is_cargo": true,
+        "is_international": false,
+        "containered": false,
+        "incoterms": null,
+        "conics": null,
+        "belts": null,
+        "adr": null,
+        "coupling": null,
+        "air_pass": null,
+        "low_loader": null,
+        "additional_load": null,
+        "temp_from": null,
+        "temp_to": null,
+        "loading_types": {
+          "side": true,
+          "top": false,
+          "rear": true,
+          "full": false
+        },
+        "docs": {
+          "tir": false,
+          "cmr": true,
+          "t1": false,
+          "med": false
+        },
+        "car": {
+          "type": "truck",
+          "weight": 5000,
+          "volume": 20,
+          "width": 2.4,
+          "length": 6.0,
+          "height": 2.4
+        }
+      },
+      "trading": {
+        "status": "active",
+        "status_mobile": "active",
+        "start_time": "2026-07-30T12:00:00Z",
+        "stop_time": "2026-08-03T15:00:00Z",
+        "can_set_bet": true,
+        "allow_counter_bets": true,
+        "is_bidder": false,
+        "is_available": true,
+        "is_accredited": true,
+        "is_favorite": false,
+        "bid_measurement_type": "PerRoute",
+        "hide_points_address_and_contacts": false,
+        "direction": null,
+        "comment": null,
+        "red_bet_with_vat": false,
+        "red_bet_no_vat": false,
+        "is_last_bet_with_vat": null,
+        "price": {
+          "start": 25000,
+          "current": 28000,
+          "current_no_vat": 23333
+        },
+        "your": {
+          "bet": false,
+          "last_bet": null
+        }
+      },
+      "payment": {
+        "form": "cashless",
+        "currency_code": "RUB",
+        "consignor": "Office Solutions Ltd",
+        "consignee": "Kazan Retail LLC"
+      }
     },
-    "cargoType": "construction",
-    "weight": 20000,
-    "volume": 45,
-    "createdAt": "2026-07-15T08:30:00Z"
-  },
-  {
-    "id": "auc-002",
-    "title": "Furniture delivery",
-    "description": "Delivery of office furniture from Yekaterinburg to Kazan",
-    "startPrice": 25000,
-    "currentPrice": 28000,
-    "status": "active",
-    "startDate": "2026-07-30T12:00:00Z",
-    "endDate": "2026-08-03T15:00:00Z",
-    "origin": {
-      "city": "Yekaterinburg",
-      "address": "Ulitsa Lenina, 50",
-      "coordinates": [56.838, 60.605]
+    {
+      "main": {
+        "id": 3,
+        "cargo_num": "TR-2026-003",
+        "cargo_date": "2026-07-25",
+        "order_uid": "order-003",
+        "created_at": "2026-07-18T14:20:00Z",
+        "auc_type": "Down",
+        "priority_sort": 3,
+        "is_assembly": false,
+        "price_per_km": 18.2
+      },
+      "organizer": {
+        "id": 103,
+        "inn": "2301234567",
+        "name": "Food Distribution Inc",
+        "full_name": "Food Distribution Incorporated",
+        "subscriber_id": 3,
+        "subscriber_code": "FD001",
+        "organization_id": 3,
+        "organization_name": "Food Distribution",
+        "organization_inn": "2301234567",
+        "organization_kpp": "230101001",
+        "is_hide_organization": false
+      },
+      "route": {
+        "load": {
+          "city": "Krasnodar",
+          "address": "Ulitsa Krasnaya, 10",
+          "date": "2026-07-25T08:00:00Z",
+          "city_gc_id": 5,
+          "points_count": 1
+        },
+        "unload": {
+          "city": "Moscow",
+          "address": "Prospekt Mira, 150",
+          "date": "2026-07-28T20:00:00Z",
+          "city_gc_id": 1,
+          "points_count": 1
+        }
+      },
+      "cargo": {
+        "name": "Food products",
+        "weight": 15000,
+        "volume": 30,
+        "body_type": "refrigerator",
+        "truck_count": 1,
+        "is_cargo": true,
+        "is_international": false,
+        "containered": false,
+        "incoterms": null,
+        "conics": null,
+        "belts": null,
+        "adr": null,
+        "coupling": null,
+        "air_pass": null,
+        "low_loader": null,
+        "additional_load": null,
+        "temp_from": 2,
+        "temp_to": 8,
+        "loading_types": {
+          "side": true,
+          "top": false,
+          "rear": true,
+          "full": false
+        },
+        "docs": {
+          "tir": false,
+          "cmr": true,
+          "t1": false,
+          "med": true
+        },
+        "car": {
+          "type": "refrigerator",
+          "weight": 15000,
+          "volume": 30,
+          "width": 2.5,
+          "length": 8.0,
+          "height": 2.5
+        }
+      },
+      "trading": {
+        "status": "completed",
+        "status_mobile": "completed",
+        "start_time": "2026-07-25T08:00:00Z",
+        "stop_time": "2026-07-28T20:00:00Z",
+        "can_set_bet": false,
+        "allow_counter_bets": false,
+        "is_bidder": true,
+        "is_available": false,
+        "is_accredited": true,
+        "is_favorite": false,
+        "bid_measurement_type": "PerRoute",
+        "hide_points_address_and_contacts": false,
+        "direction": null,
+        "comment": null,
+        "red_bet_with_vat": false,
+        "red_bet_no_vat": false,
+        "is_last_bet_with_vat": true,
+        "price": {
+          "start": 40000,
+          "current": 42000,
+          "current_no_vat": 35000
+        },
+        "your": {
+          "bet": true,
+          "last_bet": 42000
+        }
+      },
+      "payment": {
+        "form": "cashless",
+        "currency_code": "RUB",
+        "consignor": "Food Distribution Inc",
+        "consignee": "Moscow Retail Chain"
+      }
     },
-    "destination": {
-      "city": "Kazan",
-      "address": "Ulitsa Baumana, 25",
-      "coordinates": [55.796, 49.106]
+    {
+      "main": {
+        "id": 4,
+        "cargo_num": "TR-2026-004",
+        "cargo_date": "2026-07-28",
+        "order_uid": "order-004",
+        "created_at": "2026-07-22T11:30:00Z",
+        "auc_type": "FixPrice",
+        "priority_sort": 4,
+        "is_assembly": false,
+        "price_per_km": 14.1
+      },
+      "organizer": {
+        "id": 104,
+        "inn": "5401234567",
+        "name": "Tech Distributors LLC",
+        "full_name": "Tech Distributors Limited Liability Company",
+        "subscriber_id": 4,
+        "subscriber_code": "TD001",
+        "organization_id": 4,
+        "organization_name": "Tech Distributors",
+        "organization_inn": "5401234567",
+        "organization_kpp": "540101001",
+        "is_hide_organization": false
+      },
+      "route": {
+        "load": {
+          "city": "Novosibirsk",
+          "address": "Ulitsa Vokzalnaya, 10",
+          "date": "2026-07-28T09:00:00Z",
+          "city_gc_id": 6,
+          "points_count": 1
+        },
+        "unload": {
+          "city": "Omsk",
+          "address": "Prospekt Karla Marksa, 20",
+          "date": "2026-08-02T17:00:00Z",
+          "city_gc_id": 7,
+          "points_count": 1
+        }
+      },
+      "cargo": {
+        "name": "Electronic equipment",
+        "weight": 8000,
+        "volume": 15,
+        "body_type": "tent",
+        "truck_count": 1,
+        "is_cargo": true,
+        "is_international": false,
+        "containered": false,
+        "incoterms": null,
+        "conics": null,
+        "belts": null,
+        "adr": null,
+        "coupling": null,
+        "air_pass": null,
+        "low_loader": null,
+        "additional_load": null,
+        "temp_from": null,
+        "temp_to": null,
+        "loading_types": {
+          "side": true,
+          "top": false,
+          "rear": true,
+          "full": false
+        },
+        "docs": {
+          "tir": false,
+          "cmr": true,
+          "t1": false,
+          "med": false
+        },
+        "car": {
+          "type": "truck",
+          "weight": 8000,
+          "volume": 15,
+          "width": 2.4,
+          "length": 6.0,
+          "height": 2.4
+        }
+      },
+      "trading": {
+        "status": "active",
+        "status_mobile": "active",
+        "start_time": "2026-07-28T09:00:00Z",
+        "stop_time": "2026-08-02T17:00:00Z",
+        "can_set_bet": true,
+        "allow_counter_bets": true,
+        "is_bidder": false,
+        "is_available": true,
+        "is_accredited": true,
+        "is_favorite": false,
+        "bid_measurement_type": "PerRoute",
+        "hide_points_address_and_contacts": false,
+        "direction": null,
+        "comment": null,
+        "red_bet_with_vat": false,
+        "red_bet_no_vat": false,
+        "is_last_bet_with_vat": null,
+        "price": {
+          "start": 30000,
+          "current": 32000,
+          "current_no_vat": 26667
+        },
+        "your": {
+          "bet": false,
+          "last_bet": null
+        }
+      },
+      "payment": {
+        "form": "cashless",
+        "currency_code": "RUB",
+        "consignor": "Tech Distributors LLC",
+        "consignee": "Omsk Retail Network"
+      }
     },
-    "cargoType": "furniture",
-    "weight": 5000,
-    "volume": 20,
-    "createdAt": "2026-07-20T10:15:00Z"
-  },
-  {
-    "id": "auc-003",
-    "title": "Food products transportation",
-    "description": "Refrigerated transport of food products from Krasnodar to Moscow",
-    "startPrice": 40000,
-    "currentPrice": 42000,
-    "status": "completed",
-    "startDate": "2026-07-25T08:00:00Z",
-    "endDate": "2026-07-28T20:00:00Z",
-    "origin": {
-      "city": "Krasnodar",
-      "address": "Ulitsa Krasnaya, 10",
-      "coordinates": [45.035, 38.975]
+    {
+      "main": {
+        "id": 5,
+        "cargo_num": "TR-2026-005",
+        "cargo_date": "2026-07-27",
+        "order_uid": "order-005",
+        "created_at": "2026-07-21T09:45:00Z",
+        "auc_type": "Request",
+        "priority_sort": 5,
+        "is_assembly": false,
+        "price_per_km": 16.8
+      },
+      "organizer": {
+        "id": 105,
+        "inn": "1601234567",
+        "name": "Chemical Transport Ltd",
+        "full_name": "Chemical Transport Limited",
+        "subscriber_id": 5,
+        "subscriber_code": "CT001",
+        "organization_id": 5,
+        "organization_name": "Chemical Transport",
+        "organization_inn": "1601234567",
+        "organization_kpp": "160101001",
+        "is_hide_organization": false
+      },
+      "route": {
+        "load": {
+          "city": "Kazan",
+          "address": "Ulitsa Khadi Taktaша, 5",
+          "date": "2026-07-27T11:00:00Z",
+          "city_gc_id": 4,
+          "points_count": 1
+        },
+        "unload": {
+          "city": "Nizhny Novgorod",
+          "address": "Ulitsa Bolshaya Pokrovskaya, 30",
+          "date": "2026-07-31T16:00:00Z",
+          "city_gc_id": 8,
+          "points_count": 1
+        }
+      },
+      "cargo": {
+        "name": "Chemical products",
+        "weight": 12000,
+        "volume": 25,
+        "body_type": "tank",
+        "truck_count": 1,
+        "is_cargo": true,
+        "is_international": false,
+        "containered": false,
+        "incoterms": null,
+        "conics": null,
+        "belts": null,
+        "adr": 3,
+        "coupling": null,
+        "air_pass": null,
+        "low_loader": null,
+        "additional_load": null,
+        "temp_from": null,
+        "temp_to": null,
+        "loading_types": {
+          "side": false,
+          "top": true,
+          "rear": false,
+          "full": true
+        },
+        "docs": {
+          "tir": false,
+          "cmr": true,
+          "t1": true,
+          "med": false
+        },
+        "car": {
+          "type": "tank",
+          "weight": 12000,
+          "volume": 25,
+          "width": 2.5,
+          "length": 10.0,
+          "height": 2.5
+        }
+      },
+      "trading": {
+        "status": "active",
+        "status_mobile": "active",
+        "start_time": "2026-07-27T11:00:00Z",
+        "stop_time": "2026-07-31T16:00:00Z",
+        "can_set_bet": true,
+        "allow_counter_bets": true,
+        "is_bidder": false,
+        "is_available": true,
+        "is_accredited": true,
+        "is_favorite": false,
+        "bid_measurement_type": "PerRoute",
+        "hide_points_address_and_contacts": false,
+        "direction": null,
+        "comment": null,
+        "red_bet_with_vat": false,
+        "red_bet_no_vat": false,
+        "is_last_bet_with_vat": null,
+        "price": {
+          "start": 45000,
+          "current": 48000,
+          "current_no_vat": 40000
+        },
+        "your": {
+          "bet": false,
+          "last_bet": null
+        }
+      },
+      "payment": {
+        "form": "cashless",
+        "currency_code": "RUB",
+        "consignor": "Chemical Transport Ltd",
+        "consignee": "Nizhny Novgorod Chemical Plant"
+      }
     },
-    "destination": {
-      "city": "Moscow",
-      "address": "Prospekt Mira, 150",
-      "coordinates": [55.782, 37.620]
+    {
+      "main": {
+        "id": 6,
+        "cargo_num": "TR-2026-006",
+        "cargo_date": "2026-07-29",
+        "order_uid": "order-006",
+        "created_at": "2026-07-19T13:20:00Z",
+        "auc_type": "Up",
+        "priority_sort": 6,
+        "is_assembly": false,
+        "price_per_km": 13.4
+      },
+      "organizer": {
+        "id": 106,
+        "inn": "3601234567",
+        "name": "Construction Materials LLC",
+        "full_name": "Construction Materials Limited Liability Company",
+        "subscriber_id": 6,
+        "subscriber_code": "CM001",
+        "organization_id": 6,
+        "organization_name": "Construction Materials",
+        "organization_inn": "3601234567",
+        "organization_kpp": "360101001",
+        "is_hide_organization": false
+      },
+      "route": {
+        "load": {
+          "city": "Voronezh",
+          "address": "Ulitsa Lenina, 100",
+          "date": "2026-07-29T08:00:00Z",
+          "city_gc_id": 9,
+          "points_count": 1
+        },
+        "unload": {
+          "city": "Rostov-on-Don",
+          "address": "Prospekt Budyonnovsky, 50",
+          "date": "2026-08-01T18:00:00Z",
+          "city_gc_id": 10,
+          "points_count": 1
+        }
+      },
+      "cargo": {
+        "name": "Building materials",
+        "weight": 25000,
+        "volume": 50,
+        "body_type": "tent",
+        "truck_count": 2,
+        "is_cargo": true,
+        "is_international": false,
+        "containered": false,
+        "incoterms": null,
+        "conics": null,
+        "belts": null,
+        "adr": null,
+        "coupling": null,
+        "air_pass": null,
+        "low_loader": null,
+        "additional_load": null,
+        "temp_from": null,
+        "temp_to": null,
+        "loading_types": {
+          "side": true,
+          "top": false,
+          "rear": true,
+          "full": false
+        },
+        "docs": {
+          "tir": false,
+          "cmr": true,
+          "t1": false,
+          "med": false
+        },
+        "car": {
+          "type": "truck",
+          "weight": 25000,
+          "volume": 50,
+          "width": 2.5,
+          "length": 13.6,
+          "height": 2.5
+        }
+      },
+      "trading": {
+        "status": "active",
+        "status_mobile": "active",
+        "start_time": "2026-07-29T08:00:00Z",
+        "stop_time": "2026-08-01T18:00:00Z",
+        "can_set_bet": true,
+        "allow_counter_bets": true,
+        "is_bidder": false,
+        "is_available": true,
+        "is_accredited": true,
+        "is_favorite": false,
+        "bid_measurement_type": "PerRoute",
+        "hide_points_address_and_contacts": false,
+        "direction": null,
+        "comment": null,
+        "red_bet_with_vat": false,
+        "red_bet_no_vat": false,
+        "is_last_bet_with_vat": null,
+        "price": {
+          "start": 35000,
+          "current": 37000,
+          "current_no_vat": 30833
+        },
+        "your": {
+          "bet": false,
+          "last_bet": null
+        }
+      },
+      "payment": {
+        "form": "cashless",
+        "currency_code": "RUB",
+        "consignor": "Construction Materials LLC",
+        "consignee": "Rostov Construction Company"
+      }
     },
-    "cargoType": "food",
-    "weight": 15000,
-    "volume": 30,
-    "createdAt": "2026-07-18T14:20:00Z"
+    {
+      "main": {
+        "id": 7,
+        "cargo_num": "TR-2026-007",
+        "cargo_date": "2026-07-30",
+        "order_uid": "order-007",
+        "created_at": "2026-07-23T16:10:00Z",
+        "auc_type": "Request",
+        "priority_sort": 7,
+        "is_assembly": false,
+        "price_per_km": 19.2
+      },
+      "organizer": {
+        "id": 107,
+        "inn": "6301234567",
+        "name": "Medical Supply Inc",
+        "full_name": "Medical Supply Incorporated",
+        "subscriber_id": 7,
+        "subscriber_code": "MS001",
+        "organization_id": 7,
+        "organization_name": "Medical Supply",
+        "organization_inn": "6301234567",
+        "organization_kpp": "630101001",
+        "is_hide_organization": false
+      },
+      "route": {
+        "load": {
+          "city": "Moscow",
+          "address": "Ulitsa Tverskaya, 25",
+          "date": "2026-07-30T14:00:00Z",
+          "city_gc_id": 1,
+          "points_count": 1
+        },
+        "unload": {
+          "city": "Samara",
+          "address": "Ulitsa Molodogvardeyskaya, 15",
+          "date": "2026-08-04T12:00:00Z",
+          "city_gc_id": 11,
+          "points_count": 1
+        }
+      },
+      "cargo": {
+        "name": "Medical equipment",
+        "weight": 6000,
+        "volume": 12,
+        "body_type": "tent",
+        "truck_count": 1,
+        "is_cargo": true,
+        "is_international": false,
+        "containered": false,
+        "incoterms": null,
+        "conics": null,
+        "belts": null,
+        "adr": null,
+        "coupling": null,
+        "air_pass": true,
+        "low_loader": null,
+        "additional_load": null,
+        "temp_from": 15,
+        "temp_to": 25,
+        "loading_types": {
+          "side": true,
+          "top": false,
+          "rear": true,
+          "full": false
+        },
+        "docs": {
+          "tir": false,
+          "cmr": true,
+          "t1": false,
+          "med": true
+        },
+        "car": {
+          "type": "truck",
+          "weight": 6000,
+          "volume": 12,
+          "width": 2.4,
+          "length": 6.0,
+          "height": 2.4
+        }
+      },
+      "trading": {
+        "status": "active",
+        "status_mobile": "active",
+        "start_time": "2026-07-30T14:00:00Z",
+        "stop_time": "2026-08-04T12:00:00Z",
+        "can_set_bet": true,
+        "allow_counter_bets": true,
+        "is_bidder": false,
+        "is_available": true,
+        "is_accredited": true,
+        "is_favorite": false,
+        "bid_measurement_type": "PerRoute",
+        "hide_points_address_and_contacts": false,
+        "direction": null,
+        "comment": null,
+        "red_bet_with_vat": false,
+        "red_bet_no_vat": false,
+        "is_last_bet_with_vat": null,
+        "price": {
+          "start": 55000,
+          "current": 58000,
+          "current_no_vat": 48333
+        },
+        "your": {
+          "bet": false,
+          "last_bet": null
+        }
+      },
+      "payment": {
+        "form": "cashless",
+        "currency_code": "RUB",
+        "consignor": "Medical Supply Inc",
+        "consignee": "Samara Hospital Network"
+      }
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "from": 1,
+    "last_page": 2,
+    "per_page": 5,
+    "to": 5,
+    "total": 7
   }
-]
+}
