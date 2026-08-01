@@ -9,7 +9,6 @@ import type { AuctionListRequest } from '../model/base';
  * @returns Object containing both React Query results and Zustand store state
  */
 export const useAuctionsWithStore = (params: AuctionListRequest) => {
-  console.log(124, params);
   // Get Zustand store actions
   const {
     setAuctions,
@@ -22,7 +21,6 @@ export const useAuctionsWithStore = (params: AuctionListRequest) => {
   // Use React Query to fetch data
   const queryResult = useAuctionsQuery(params);
   const {data, error, isLoading} = queryResult;
-  console.log(654, data);
 
    // Sync React Query data with Zustand store
    useEffect(() => {
