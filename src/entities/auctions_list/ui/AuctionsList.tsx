@@ -1,16 +1,14 @@
-import { useAuctionsQuery } from '../api';
+import { useAuctionsWithStore } from '../api';
 
 export default function AuctionsList() {
-  // Use React Query hook instead of Zustand store
-  const { data, isLoading, isError, error } = useAuctionsQuery({
+  // Use integrated hook that combines React Query with Zustand store
+  const { auctions, meta, loading, error, isError } = useAuctionsWithStore({
     page: 1,
     per_page: 20
   });
+  console.log(123, auctions);
 
-  const auctions = data?.data || [];
-  const meta = data?.meta;
-
-  if (isLoading) {
+  if (loading) {
     return <div>Loading auctions...</div>;
   }
 
@@ -31,12 +29,12 @@ export default function AuctionsList() {
       ) : (
         <ul>
           {auctions.map((auction) => (
-            <li key={auction.main.id}>
-              <div>Auction #{auction.main.id}</div>
+            <li key={auction.id}>
+              <div>Auction #{auction.id}</div>
               <div>Status: {auction.trading.status}</div>
               <div>Cargo: {auction.cargo.name}</div>
               <div>Route: {auction.route.load.city} → {auction.route.unload.city}</div>
-              <div>Date: {auction.main.cargo_date}</div>
+              <div>Date: {auction.cargo_date}</div>
             </li>
           ))}
         </ul>

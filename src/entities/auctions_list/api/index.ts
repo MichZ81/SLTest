@@ -32,3 +32,6 @@ export { testAuctionData };
 
 // Re-export React Query hooks
 export * from './react-query';
+
+// Export the integrated hook
+export * from './useAuctionsWithStore';

@@ -1,3 +1,3 @@
-import AuctionsList from './AuctionsList.tsx'
+import AuctionsList from './AuctionsList.tsx';
 
-export { AuctionsList }
+export { AuctionsList };
