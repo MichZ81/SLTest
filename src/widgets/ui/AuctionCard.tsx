@@ -9,53 +9,7 @@ import {
   Box,
   Stack
 } from '@mui/material';
-import type { SxProps, Theme } from '@mui/material/styles';
-
-// Типы для пропсов компонента
-type AuctionType = 'Request' | 'Up' | 'Down' | 'FixPrice' | 'Unknown';
-type AuctionStatus = 'Planning' | 'Auction' | 'DeterminateWinner' | 'WaitDeal' | 'InProgress' | 'Finished' | 'Stopped' | 'Canceled' | 'Unknown';
-type TradingStatus = 'NotParticipating' | 'Leading' | 'Losing' | 'Winner' | 'Confirmed' | 'OnPending' | 'ChoosingWinner' | 'Accepted' | 'Unknown';
-
-interface AuctionCardProps {
-  /** Номер заявки */
-  id: number;
-  /** Тип аукциона */
-  type: AuctionType;
-  /** Статус аукциона */
-  status: AuctionStatus;
-  /** Торговый статус пользователя */
-  tradingStatus: TradingStatus;
-  /** Маршрут погрузка → выгрузка */
-  route: {
-    loadCity: string;
-    unloadCity: string;
-    loadDate: string;
-    unloadDate: string;
-  };
-  /** Данные о грузе */
-  cargo: {
-    name: string;
-    weight: number;
-    volume: number;
-    bodyType: string;
-  };
-  /** Ценовая информация */
-  price: {
-    current: number;
-    pricePerKm?: number;
-    step: number;
-  };
-  /** Флаг наличия ставки пользователя */
-  hasUserBet: boolean;
-  /** Флаг возможности сделать ставку */
-  canMakeBet: boolean;
-  /** Callback для основного действия */
-  onPrimaryAction?: () => void;
-  /** Дополнительный класс для стилизации */
-  className?: string;
-  /** Дополнительные стили */
-  sx?: SxProps<Theme>;
-}
+import type { AuctionCardProps, StatusColor, TradingColor } from '../model';
 
 /**
  * Карточка аукциона
@@ -88,31 +42,26 @@ export default function AuctionCard({
     return 'Сделать ставку';
   };
 
-  // Определение цвета для чипа статуса аукциона
-  const getStatusChipColor = () => {
-    switch (status) {
-      case 'Auction': return 'primary';
-      case 'Planning': return 'info';
-      case 'Finished':
-      case 'Stopped':
-      case 'Canceled': return 'default';
-      case 'DeterminateWinner':
-      case 'WaitDeal':
-      case 'InProgress': return 'warning';
-      default: return 'default';
-    }
+  // Объект для определения цвета чипа статуса аукциона
+  const statusChipColors: Record<string, StatusColor> = {
+    'Auction': 'primary',
+    'Planning': 'info',
+    'Finished': 'default',
+    'Stopped': 'default',
+    'Canceled': 'default',
+    'DeterminateWinner': 'warning',
+    'WaitDeal': 'warning',
+    'InProgress': 'warning',
+    'Unknown': 'default'
   };
 
   // Определение цвета для чипа торгового статуса
-  const getTradingStatusChipColor = () => {
-    switch (tradingStatus) {
-      case 'Leading': return 'success';
-      case 'Winner':
-      case 'Confirmed': return 'success';
-      case 'Losing': return 'error';
-      case 'NotParticipating': return 'default';
-      default: return 'info';
-    }
+  const getTradingStatusChipColor: Record<string, TradingColor> = {
+      'Leading': 'success',
+      'Winner': 'success',
+      'Confirmed': 'success',
+      'Losing': 'error',
+      'NotParticipating': 'default'
   };
 
   const primaryActionText = getPrimaryActionText();
@@ -137,14 +86,14 @@ export default function AuctionCard({
         {/* Статусы аукциона и пользователя */}
         <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
           <Chip
-            label={`Статус: ${status}`}
+            label={`Статус: ${status}`}                                                 
             size="small"
-            color={getStatusChipColor()}
+            color={statusChipColors[status]}
           />
           <Chip
             label={`Ваш статус: ${tradingStatus}`}
             size="small"
-            color={getTradingStatusChipColor()}
+            color={getTradingStatusChipColor[tradingStatus]}
           />
           {hasUserBet && (
             <Chip
@@ -159,7 +108,7 @@ export default function AuctionCard({
         <Divider sx={{ my: 1 }} />
 
         {/* Маршрут и даты */}
-        <Box mb={2}>
+        <Box  sx={{ mb: 2 }}>
           <Typography variant="subtitle2" color="text.secondary" gutterBottom>
             Маршрут
           </Typography>
