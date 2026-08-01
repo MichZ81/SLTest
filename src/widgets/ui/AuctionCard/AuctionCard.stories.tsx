@@ -1,4 +1,4 @@
-import AuctionCard from './AuctionCard';
+import AuctionCard from '.';
 
 export default {
   title: 'Widgets/AuctionCard',

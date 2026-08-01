@@ -1,5 +1,5 @@
 import React from 'react';
-import AuctionCard from './AuctionCard';
+import AuctionCard from '.';
 
 /**
  * Тестовый компонент для демонстрации AuctionCard с разными состояниями
