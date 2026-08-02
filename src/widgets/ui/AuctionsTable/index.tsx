@@ -1,18 +1,11 @@
 import React from 'react';
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
   Box,
   Typography,
   Pagination,
-  Stack,
   CircularProgress,
-  Alert
+  Alert,
+  Grid
 } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
 import AuctionCard from '../AuctionCard';
@@ -20,27 +13,27 @@ import type { AuctionCardProps } from '../../model';
 
 /**
  * Интерфейс пропсов для компонента таблицы аукционов
+ * @prop auctions - Список аукционов для отображения
+ * @prop page - Текущая страница
+ * @prop totalPages - Общее количество страниц
+ * @prop onPageChange - Коллбек для изменения страницы
+ * @prop loading - Флаг загрузки
+ * @prop error - Ошибка загрузки
+ * @prop sx - Дополнительные стили
  */
 export interface AuctionsTableProps {
-  /** Список аукционов для отображения */
   auctions: AuctionCardProps[];
-  /** Текущая страница */
   page?: number;
-  /** Общее количество страниц */
   totalPages?: number;
-  /** Коллбек для изменения страницы */
   onPageChange?: (page: number) => void;
-  /** Флаг загрузки */
   loading?: boolean;
-  /** Ошибка загрузки */
   error?: Error | null;
-  /** Дополнительные стили */
   sx?: SxProps<Theme>;
 }
 
 /**
- * Таблица аукционов
- * Использует AuctionCard в качестве строки таблицы
+ * Список аукционов в виде карточек
+ * Использует AuctionCard для отображения каждого аукциона
  */
 export default function AuctionsTable({
   auctions,
@@ -82,80 +75,21 @@ export default function AuctionsTable({
 
   return (
     <Box sx={{ ...sx }}>
-      <TableContainer component={Paper} elevation={0}>
-        <Table sx={{ minWidth: 650 }} aria-label="auctions table">
-          <TableHead>
-            <TableRow>
-              <TableCell sx={{ width: '10%' }}>ID</TableCell>
-              <TableCell sx={{ width: '20%' }}>Маршрут</TableCell>
-              <TableCell sx={{ width: '15%' }}>Груз</TableCell>
-              <TableCell sx={{ width: '15%' }}>Цена</TableCell>
-              <TableCell sx={{ width: '15%' }}>Статус</TableCell>
-              <TableCell sx={{ width: '25%' }}>Действия</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {auctions.map((auction) => (
-              <TableRow key={auction.id} hover>
-                <TableCell>
-                  <Typography variant="body2" color="text.primary">
-                    #{auction.id}
-                  </Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography variant="body2" color="text.primary">
-                    {auction.route.loadCity} → {auction.route.unloadCity}
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary">
-                    {new Date(auction.route.loadDate).toLocaleDateString()}
-                  </Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography variant="body2" color="text.primary">
-                    {auction.cargo.name}
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary">
-                    {auction.cargo.weight} т, {auction.cargo.volume} м³
-                  </Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography variant="body2" color="text.primary" sx={{ fontWeight: 'bold' }}>
-                    {auction.price.current.toLocaleString()} ₽
-                  </Typography>
-                  {auction.price.pricePerKm && (
-                    <Typography variant="caption" color="text.secondary">
-                      {auction.price.pricePerKm.toLocaleString()} ₽/км
-                    </Typography>
-                  )}
-                </TableCell>
-                <TableCell>
-                  <Stack direction="row" spacing={1}>
-                    <Typography variant="caption" color="text.secondary">
-                      Аукцион: {auction.status}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      Ваш статус: {auction.tradingStatus}
-                    </Typography>
-                  </Stack>
-                </TableCell>
-                <TableCell>
-                  {/* Используем AuctionCard как строку таблицы */}
-                  <Box sx={{ maxWidth: 300 }}>
-                    <AuctionCard
-                      {...auction}
-                      sx={{ boxShadow: 'none', border: 'none' }}
-                    />
-                  </Box>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+      {/* Сетка карточек аукционов */}
+      <Grid container spacing={3}>
+        {auctions.map((auction) => (
+          <Grid key={auction.id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+            <AuctionCard
+              {...auction}
+              sx={{ height: '100%' }}
+            />
+          </Grid>
+        ))}
+      </Grid>
 
       {/* Пагинация */}
       {totalPages > 1 && onPageChange && (
-        <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
+        <Box sx={{ display: 'flex', justifyContent: 'center', p: 3 }}>
           <Pagination
             count={totalPages}
             page={page}
