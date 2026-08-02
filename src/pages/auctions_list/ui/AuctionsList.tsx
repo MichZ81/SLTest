@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { AuctionsTable, type AuctionCardProps, type AuctionStatus, type TradingStatus } from '../../../widgets/auction_card';
 import { useAuctionsWithStore } from '../api';
 import type { AuctionListItem } from '../model';

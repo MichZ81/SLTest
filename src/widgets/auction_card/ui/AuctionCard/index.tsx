@@ -25,6 +25,8 @@ export default function AuctionCard({
   hasUserBet,
   canMakeBet,
   onPrimaryAction,
+  onMouseEnter,
+  sx,
   className
 }: AuctionCardProps) {
   // Определение текста для основного действия
@@ -68,7 +70,17 @@ export default function AuctionCard({
   const isActionDisabled = !primaryActionText || !canMakeBet;
 
   return (
-      <Card className={className} sx={{ borderRadius: '4px', height: '100%' }}>
+      <Card
+        className={className}
+        onClick={onPrimaryAction}
+        onMouseEnter={onMouseEnter}
+        sx={{
+          borderRadius: '4px',
+          height: '100%',
+          cursor: onPrimaryAction ? 'pointer' : 'default',
+          ...sx
+        }}
+      >
         <CardContent sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
         {/* Заголовок с номером и типом аукциона */}
         <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
@@ -181,7 +193,10 @@ export default function AuctionCard({
             variant="contained"
             color="primary"
             fullWidth
-            onClick={onPrimaryAction}
+            onClick={(event) => {
+              event.stopPropagation();
+              onPrimaryAction?.();
+            }}
             disabled={isActionDisabled}
           >
             {primaryActionText || 'Действие недоступно'}

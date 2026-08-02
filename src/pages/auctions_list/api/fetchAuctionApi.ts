@@ -29,12 +29,12 @@ export const fetchAuctionsApi = async (
     console.warn('Failed to fetch from API, using mock data:', error);
 
     // Import mock data dynamically
-    const mockData = await import('../../../mock/auctions_list.json');
+    const mockData = (await import('../../../mock/auctions_list.json')) as { default: AuctionListResponseBase };
 
     // Return mock data in the expected format
     return {
-      data: mockData.data,
-      meta: mockData.meta
+      data: mockData.default.data,
+      meta: mockData.default.meta
     };
   }
 };
