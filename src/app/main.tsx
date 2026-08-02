@@ -9,7 +9,11 @@ if(import.meta.env.MODE === 'development') {
   worker.start();
 }
 
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root');
+if (!rootElement) {
+  throw new Error('Failed to find the root element. Make sure there is a div with id="root" in your HTML.');
+}
+createRoot(rootElement).render(
   <StrictMode>
     <App />
   </StrictMode>,

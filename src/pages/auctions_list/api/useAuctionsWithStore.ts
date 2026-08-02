@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useAuctionsQuery } from './react-query';
-import { useAuctionsStore } from '../store';
-import type { AuctionListRequest } from '../model/base';
+import { useAuctionsStore } from './store';
+import type { AuctionListRequest } from '../model';
 
 /**
  * Custom hook that combines React Query data fetching with Zustand store management
@@ -58,6 +58,3 @@ export const useAuctionsWithStore = (params: AuctionListRequest) => {
     }
   };
 };
-
-// Export the original React Query hook for direct usage
-export * from './react-query';

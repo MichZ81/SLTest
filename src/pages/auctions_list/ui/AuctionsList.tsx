@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { AuctionsTable } from '../../../widgets/ui';
-import type { AuctionCardProps, AuctionStatus, TradingStatus } from '../../../widgets/model/auction_card';
-import { useAuctionsWithStore } from '../../../entities/auctions_list/api';
-import type { AuctionListItem } from '../../../entities/auctions_list/model/main';
+import { AuctionsTable, type AuctionCardProps, type AuctionStatus, type TradingStatus } from '../../../widgets/auction_card';
+import { useAuctionsWithStore } from '../api';
+import type { AuctionListItem } from '../model';
 
 // Helper function to map store data to AuctionCardProps format
 function mapAuctionToCardProps(auction: AuctionListItem): AuctionCardProps {
@@ -73,9 +72,7 @@ export default function AuctionsList() {
   const auctionCardData: AuctionCardProps[] = auctions.map(mapAuctionToCardProps);
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Список аукционов</h1>
-
+    <div>
       {error && (
         <div style={{ color: 'red', padding: '10px', backgroundColor: '#ffeeee', borderRadius: '4px', marginBottom: '10px' }}>
           <strong>Ошибка загрузки аукционов:</strong> {error.message}
