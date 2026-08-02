@@ -1,6 +1,5 @@
 import type { AuctionListRequest } from '../model/base';
 import type { AuctionListResponseBase } from '../model/main';
-import { testAuctionData } from '../model/test';
 
 // API base URL - point to mock server running on port 3000
 const API_BASE_URL = 'http://localhost:3000';
@@ -26,12 +25,3 @@ export const fetchAuctionsApi = async (
 
   return response.json();
 };
-
-// Export for testing
-export { testAuctionData };
-
-// Re-export React Query hooks
-export * from './react-query';
-
-// Export the integrated hook
-export * from './useAuctionsWithStore';

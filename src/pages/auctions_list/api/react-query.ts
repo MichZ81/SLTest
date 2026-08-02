@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import type { UseQueryOptions } from '@tanstack/react-query';
-import { fetchAuctionsApi } from './index';
+import { fetchAuctionsApi } from './fetchAuctionApi';
 import type { AuctionListRequest } from '../model/base';
 import type { AuctionListResponseBase } from '../model/main';
 
