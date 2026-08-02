@@ -76,12 +76,12 @@ export default function AuctionsTable({
   return (
     <Box sx={{ ...sx }}>
       {/* Сетка карточек аукционов */}
-      <Grid container spacing={3}>
+      <Grid container spacing={2}>
         {auctions.map((auction) => (
-          <Grid key={auction.id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+          <Grid key={auction.id} size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 6 }}>
             <AuctionCard
               {...auction}
-              sx={{ height: '100%' }}
+              sx={{ height: '100%', minHeight: '600px' }}
             />
           </Grid>
         ))}
@@ -93,7 +93,7 @@ export default function AuctionsTable({
           <Pagination
             count={totalPages}
             page={page}
-            onChange={(event, value) => onPageChange(value)}
+            onChange={(_, value) => onPageChange(value)}
             color="primary"
             shape="rounded"
           />

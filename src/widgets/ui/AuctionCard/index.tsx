@@ -9,6 +9,7 @@ import {
   Stack
 } from '@mui/material';
 import type { AuctionCardProps, StatusColor, TradingColor } from '../../model';
+import { auctionStatusLocales, tradingStatusLocales, auctionTypeLocales } from '../../config/locales';
 
 /**
  * Карточка аукциона
@@ -67,33 +68,33 @@ export default function AuctionCard({
   const isActionDisabled = !primaryActionText || !canMakeBet;
 
   return (
-    <Card className={className}>
-      <CardContent>
+      <Card className={className} sx={{ borderRadius: '4px', height: '100%' }}>
+        <CardContent sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}>
         {/* Заголовок с номером и типом аукциона */}
         <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
           <Typography variant="h6" component="div">
             Заявка #{id}
           </Typography>
-          <Chip
-            label={type}
-            size="small"
-            color="primary"
-            variant="outlined"
-          />
+           <Chip
+             label={auctionTypeLocales[type] || type}
+             size="small"
+             color="primary"
+             variant="outlined"
+           />
         </Stack>
 
         {/* Статусы аукциона и пользователя */}
         <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
-          <Chip
-            label={`Статус: ${status}`}                                                 
-            size="small"
-            color={statusChipColors[status]}
-          />
-          <Chip
-            label={`Ваш статус: ${tradingStatus}`}
-            size="small"
-            color={getTradingStatusChipColor[tradingStatus]}
-          />
+           <Chip
+             label={`Статус: ${auctionStatusLocales[status] || status}`}
+             size="small"
+             color={statusChipColors[status]}
+           />
+           <Chip
+             label={`Ваш статус: ${tradingStatusLocales[tradingStatus] || tradingStatus}`}
+             size="small"
+             color={getTradingStatusChipColor[tradingStatus]}
+           />
           {hasUserBet && (
             <Chip
               label="Ваша ставка есть"
@@ -175,16 +176,18 @@ export default function AuctionCard({
         </Box>
 
         {/* Основное действие */}
-        <Button
-          variant="contained"
-          color="primary"
-          fullWidth
-          onClick={onPrimaryAction}
-          disabled={isActionDisabled}
-        >
-          {primaryActionText || 'Действие недоступно'}
-        </Button>
-      </CardContent>
-    </Card>
+        <Box>
+          <Button
+            variant="contained"
+            color="primary"
+            fullWidth
+            onClick={onPrimaryAction}
+            disabled={isActionDisabled}
+          >
+            {primaryActionText || 'Действие недоступно'}
+          </Button>
+        </Box>
+        </CardContent>
+      </Card>
   );
 }
