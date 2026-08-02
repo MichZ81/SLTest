@@ -1,9 +1,26 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import {AuctionsList} from '../pages/auctions_list';
+import { RouterProvider, createRouter } from '@tanstack/react-router';
+import { routeTree } from '../routeTree.gen';
 import './App.css';
 
 // Create a client
 const queryClient = new QueryClient();
+
+// Set up the router
+const router = createRouter({
+  routeTree,
+  context: {
+    queryClient,
+  },
+  defaultPreload: 'intent',
+});
+
+// Register the router instance for type safety
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
 
 function App() {
   return (
@@ -15,7 +32,7 @@ function App() {
         </header>
 
         <main className="app-main">
-          <AuctionsList />
+          <RouterProvider router={router} />
         </main>
 
         <footer className="app-footer">

@@ -72,9 +72,7 @@ export default function AuctionsList() {
   const auctionCardData: AuctionCardProps[] = auctions.map(mapAuctionToCardProps);
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Список аукционов</h1>
-
+    <div>
       {error && (
         <div style={{ color: 'red', padding: '10px', backgroundColor: '#ffeeee', borderRadius: '4px', marginBottom: '10px' }}>
           <strong>Ошибка загрузки аукционов:</strong> {error.message}
