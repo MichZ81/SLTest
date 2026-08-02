@@ -19,7 +19,7 @@ import {
 import type React from 'react';
 import { useNavigate, useParams } from '@tanstack/react-router';
 import { auctionStatusLocales, auctionTypeLocales, tradingStatusLocales } from '../../../widgets/auction_card';
-import { useAuctionDetailQuery } from '../api/react-query';
+import { useAuctionDetailWithStore } from '../api';
 import type { AuctionDetail, AuctionRoutePoint } from '../model';
 
 const emptyValue = 'Н/Д';
@@ -111,7 +111,7 @@ export function AuctionDetailPage() {
   const { auctionUuid } = useParams({ from: '/auctions/$auctionUuid' });
   const navigate = useNavigate();
 
-  const { data, isLoading, error } = useAuctionDetailQuery({ auctionUuid });
+  const { data, isLoading, error } = useAuctionDetailWithStore({ auctionUuid });
 
   if (isLoading) {
     return (
