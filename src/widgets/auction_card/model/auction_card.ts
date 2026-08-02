@@ -41,6 +41,8 @@ export interface AuctionCardProps {
   canMakeBet: boolean;
   /** Callback для основного действия */
   onPrimaryAction?: () => void;
+  /** Callback для обработки наведения мыши */
+  onMouseEnter?: () => void;
   /** Дополнительный класс для стилизации */
   className?: string;
   /** Дополнительные стили */

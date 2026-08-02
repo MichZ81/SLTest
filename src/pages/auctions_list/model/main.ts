@@ -82,6 +82,9 @@ export interface AuctionListItemCargoCar {
 // Trading details
 export interface AuctionListItemTrading extends BaseTrading {
     bid_measurement_type?: BidMeasurementType | null;
+    hide_bets_history?: boolean;
+    hide_places?: boolean;
+    no_view_cargo_price?: boolean;
     hide_points_address_and_contacts?: boolean;
     direction?: string | null;
     comment?: string | null;
@@ -94,15 +97,27 @@ export interface AuctionListItemTrading extends BaseTrading {
 
 // Trading price information
 export interface AuctionListItemTradingPrice {
-    start: number;
-    current: number;
-    current_no_vat: number;
+    start: number | null;
+    start_no_vat?: number | null;
+    current: number | null;
+    current_no_vat: number | null;
+    available?: number | null;
+    available_no_vat?: number | null;
+    min?: number | null;
+    min_no_vat?: number | null;
+    max?: number | null;
+    max_no_vat?: number | null;
+    step?: number | null;
+    step_no_vat?: number | null;
+    price_per_km?: number | null;
 }
 
 // Trading user information
 export interface AuctionListItemTradingYour {
     bet: boolean;
     last_bet: number | null;
+    last_bet_with_vat?: number | null;
+    win?: boolean;
 }
 
 // Payment details

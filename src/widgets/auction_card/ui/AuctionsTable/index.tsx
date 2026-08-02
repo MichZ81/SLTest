@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Box,
   Typography,
@@ -10,6 +9,7 @@ import {
 import type { SxProps, Theme } from '@mui/material/styles';
 import AuctionCard from '../AuctionCard';
 import type { AuctionCardProps } from '../../model';
+import { useNavigate, useRouter } from '@tanstack/react-router';
 
 /**
  * Интерфейс пропсов для компонента таблицы аукционов
@@ -44,6 +44,18 @@ export default function AuctionsTable({
   error = null,
   sx = {}
 }: AuctionsTableProps) {
+  const navigate = useNavigate();
+  const router = useRouter();
+
+  // Обработчик клика на карточку аукциона
+  const handleAuctionClick = (auctionUuid: string) => {
+    navigate({ to: '/auctions/$auctionUuid', params: { auctionUuid } });
+  };
+
+  // Prefetch route chunk and loader data on intent/hover.
+  const handleAuctionIntent = (auctionUuid: string) => {
+    router.preloadRoute({ to: '/auctions/$auctionUuid', params: { auctionUuid } });
+  };
   // Обработка состояния загрузки
   if (loading) {
     return (
@@ -79,10 +91,12 @@ export default function AuctionsTable({
       <Grid container spacing={2}>
         {auctions.map((auction) => (
           <Grid key={auction.id} size={{ xs: 12, sm: 12, md: 6, lg: 6, xl: 6 }}>
-            <AuctionCard
-              {...auction}
-              sx={{ height: '100%', minHeight: '600px' }}
-            />
+              <AuctionCard
+                {...auction}
+                sx={{ height: '100%', minHeight: '600px' }}
+                onPrimaryAction={() => handleAuctionClick(auction.id.toString())}
+                onMouseEnter={() => handleAuctionIntent(auction.id.toString())}
+              />
           </Grid>
         ))}
       </Grid>
