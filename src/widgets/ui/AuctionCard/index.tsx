@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Card,
   CardContent,
@@ -9,7 +8,7 @@ import {
   Box,
   Stack
 } from '@mui/material';
-import type { AuctionCardProps, StatusColor, TradingColor } from '../model';
+import type { AuctionCardProps, StatusColor, TradingColor } from '../../model';
 
 /**
  * Карточка аукциона
